@@ -297,7 +297,7 @@ function FaqItem({ q, a }: { q: string; a: string }) {
         <span className={`transition-transform duration-300 text-emerald-600 flex-shrink-0 ${open ? "rotate-180" : ""}`}>{icons.chevron}</span>
       </button>
       <div className={`overflow-hidden transition-all duration-300 ease-in-out ${open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"}`}>
-        <p className="px-6 pb-5 text-slate-600 leading-relaxed">{a}</p>
+        <p className="px-6 pt-4 pb-8 text-slate-600 leading-relaxed text-base">{a}</p>
       </div>
     </div>
   );
@@ -353,7 +353,7 @@ export default function Home() {
               <button className={lang === "es" ? "active" : ""} onClick={() => setLang("es")}>ES</button>
               <button className={lang === "en" ? "active" : ""} onClick={() => setLang("en")}>EN</button>
             </div>
-            <a href="#contacto" className="cta-primary px-5 py-2 rounded-full text-sm">{c.stickyBtn}</a>
+            <a href="#contacto" className="cta-primary px-5 py-2 rounded-full text-sm whitespace-nowrap">{c.stickyBtn}</a>
           </div>
         </div>
       </div>
@@ -373,35 +373,26 @@ export default function Home() {
             <span className="urgency-badge animate-pulse-glow inline-block mb-8">{c.hero.badge}</span>
           </div>
 
-          <h1 className="text-white text-4xl sm:text-6xl lg:text-7xl font-black mb-4 animate-fade-up-delay-1">
+          <h1 className="text-white text-3xl sm:text-5xl lg:text-6xl font-black mb-4 animate-fade-up-delay-1 leading-tight">
             {c.hero.title1}<br />
             <span className="text-amber-300">{c.hero.title2}</span>
           </h1>
 
-          <p className="text-emerald-100/90 text-lg sm:text-xl max-w-2xl mx-auto mb-10 animate-fade-up-delay-2 leading-relaxed">
+          <p className="text-emerald-100/90 text-base sm:text-lg max-w-2xl mx-auto mb-8 animate-fade-up-delay-2 leading-relaxed">
             {c.hero.subtitle}
           </p>
 
           {/* Trust badges */}
-          <div className="flex flex-wrap justify-center gap-3 mb-10 animate-fade-up-delay-2">
+          <div className="flex flex-wrap justify-center gap-2 mb-8 animate-fade-up-delay-2">
             {c.trust.map((item) => (
-              <span key={item} className="flex items-center gap-2 bg-white/10 backdrop-blur-md text-white text-sm px-4 py-2.5 rounded-full border border-white/20">
-                <span className="text-emerald-400">{icons.check}</span> {item}
+              <span key={item} className="flex items-center gap-1.5 bg-white/10 backdrop-blur-md text-white text-xs sm:text-sm px-3 py-2 rounded-full border border-white/20 whitespace-nowrap">
+                <span className="text-emerald-400 flex-shrink-0">{icons.check}</span> {item}
               </span>
             ))}
           </div>
 
-          <div className="flex flex-col sm:flex-row justify-center gap-4 animate-fade-up-delay-3">
+          <div className="flex flex-col sm:flex-row justify-center gap-4 animate-fade-up-delay-3 mt-6">
             <a href="#contacto" className="cta-primary px-10 py-4 rounded-full text-lg">{c.hero.cta1}</a>
-            <a href="#proyecto" className="cta-secondary px-10 py-4 rounded-full text-lg">{c.hero.cta2}</a>
-          </div>
-
-          {/* Scroll indicator */}
-          <div className="mt-16 scroll-indicator">
-            <p className="text-white/50 text-sm mb-2">{c.hero.scroll}</p>
-            <svg className="w-6 h-6 text-white/40 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
-            </svg>
           </div>
         </div>
       </section>
@@ -421,25 +412,25 @@ export default function Home() {
       {/* ═══ PROJECT ═══ */}
       <section id="proyecto" className="section-padding bg-white">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <span className="text-emerald-600 font-semibold uppercase tracking-widest text-xs">{c.project.tag}</span>
-            <h2 className="text-3xl sm:text-5xl font-bold text-slate-900 mt-4">{c.project.title}</h2>
-            <p className="text-slate-500 mt-5 max-w-2xl mx-auto text-lg leading-relaxed">{c.project.desc}</p>
+            <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 mt-3 mb-3">{c.project.title}</h2>
+            <p className="text-slate-500 max-w-2xl mx-auto text-base leading-relaxed">{c.project.desc}</p>
           </div>
 
-          {/* YouTube Video */}
-          <div className="rounded-2xl overflow-hidden shadow-2xl mb-12 aspect-video">
-            <iframe
-              className="w-full h-full"
-              src="https://www.youtube.com/embed/jbvBsgoEAe0?rel=0"
-              title={c.project.videoLabel}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
+          {/* Video placeholder */}
+          <div className="rounded-2xl overflow-hidden shadow-2xl mb-10 aspect-video" style={{ background: "linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%)" }}>
+            <div className="w-full h-full flex flex-col items-center justify-center gap-4 p-8">
+              <div className="w-20 h-20 rounded-full flex items-center justify-center" style={{ background: "rgba(255,255,255,0.1)", border: "2px solid rgba(255,255,255,0.2)" }}>
+                <svg viewBox="0 0 24 24" fill="white" className="w-10 h-10 ml-1"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <p className="text-white/70 text-sm font-medium">{c.project.videoLabel}</p>
+              <p className="text-white/40 text-xs">{lang === "es" ? "Aquí va el video del proyecto" : "Project video goes here"}</p>
+            </div>
           </div>
 
           {/* Photo placeholders with Unsplash images */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-8">
             {[
               "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&h=400&fit=crop",
               "https://images.unsplash.com/photo-1628624747186-a941c476b7ef?w=600&h=400&fit=crop",
@@ -459,10 +450,10 @@ export default function Home() {
       {/* ═══ INFRASTRUCTURE ═══ */}
       <section className="section-padding bg-slate-50">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <span className="text-emerald-600 font-semibold uppercase tracking-widest text-xs">{c.infra.tag}</span>
-            <h2 className="text-3xl sm:text-5xl font-bold text-slate-900 mt-4">{c.infra.title}</h2>
-            <p className="text-slate-500 mt-5 max-w-xl mx-auto text-lg">{c.infra.desc}</p>
+            <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 mt-3 mb-3">{c.infra.title}</h2>
+            <p className="text-slate-500 max-w-xl mx-auto text-base text-center">{c.infra.desc}</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {c.infra.items.map((item, i) => (
@@ -481,9 +472,9 @@ export default function Home() {
       {/* ═══ LOCATION + MAP ═══ */}
       <section id="ubicacion" className="section-padding bg-white">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <span className="text-emerald-600 font-semibold uppercase tracking-widest text-xs">{c.location.tag}</span>
-            <h2 className="text-3xl sm:text-5xl font-bold text-slate-900 mt-4">{c.location.title}</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 mt-3">{c.location.title}</h2>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
@@ -523,9 +514,9 @@ export default function Home() {
           <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-emerald-300 rounded-full blur-[100px]" />
         </div>
         <div className="relative max-w-6xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <span className="text-amber-300 font-semibold uppercase tracking-widest text-xs">{c.invest.tag}</span>
-            <h2 className="text-3xl sm:text-5xl font-bold mt-4">{c.invest.title}</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold mt-3">{c.invest.title}</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {c.invest.items.map((item, i) => (
@@ -542,7 +533,7 @@ export default function Home() {
       {/* ═══ IDEAL FOR ═══ */}
       <section className="section-padding bg-white">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl sm:text-5xl font-bold text-slate-900 text-center mb-16">{c.ideal.title}</h2>
+          <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 text-center mb-10">{c.ideal.title}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {c.ideal.items.map((item, i) => (
               <div key={i} className="text-center p-8 rounded-2xl border border-slate-100 hover:shadow-xl hover:border-emerald-100 transition-all duration-300">
@@ -558,9 +549,9 @@ export default function Home() {
       {/* ═══ TESTIMONIALS ═══ */}
       <section className="section-padding bg-slate-50">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <span className="text-emerald-600 font-semibold uppercase tracking-widest text-xs">{c.testimonials.tag}</span>
-            <h2 className="text-3xl sm:text-5xl font-bold text-slate-900 mt-4">{c.testimonials.title}</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 mt-3">{c.testimonials.title}</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {c.testimonials.items.map((item, i) => (
@@ -582,9 +573,9 @@ export default function Home() {
       {/* ═══ FAQ ═══ */}
       <section id="faq" className="section-padding bg-white">
         <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <span className="text-emerald-600 font-semibold uppercase tracking-widest text-xs">{c.faq.tag}</span>
-            <h2 className="text-3xl sm:text-5xl font-bold text-slate-900 mt-4">{c.faq.title}</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 mt-3">{c.faq.title}</h2>
           </div>
           <div className="space-y-3">
             {c.faq.items.map((faq, i) => <FaqItem key={i} q={faq.q} a={faq.a} />)}
@@ -595,80 +586,121 @@ export default function Home() {
       {/* ═══ CONTACT FORM ═══ */}
       <section id="contacto" className="section-padding bg-slate-50">
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             {/* Left */}
-            <div className="lg:pr-8">
+            <div className="lg:pr-6">
               <span className="text-emerald-600 font-semibold uppercase tracking-widest text-xs">{c.contact.tag}</span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mt-4 mb-6">{c.contact.title}</h2>
-              <p className="text-slate-500 text-lg leading-relaxed mb-10">{c.contact.desc}</p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-3 mb-4">{c.contact.title}</h2>
+              <p className="text-slate-500 leading-relaxed mb-8">{c.contact.desc}</p>
 
-              <div className="space-y-4 mb-10">
+              <div className="space-y-3">
                 {c.contact.bullets.map((item, i) => (
-                  <div key={i} className="flex items-center gap-4">
-                    <div className="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 flex-shrink-0">{icons.check}</div>
-                    <span className="text-slate-700 font-medium">{item}</span>
+                  <div key={i} className="flex items-center gap-3">
+                    <div className="w-7 h-7 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 flex-shrink-0">{icons.check}</div>
+                    <span className="text-slate-700 font-medium text-sm">{item}</span>
                   </div>
                 ))}
               </div>
-
-              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-                <p className="text-sm text-slate-400 mb-1">{c.contact.emailLabel}</p>
-                <a href="mailto:info@terrenosenpanama.com" className="font-bold text-emerald-800 text-xl hover:text-emerald-600 transition-colors">info@terrenosenpanama.com</a>
-              </div>
             </div>
 
-            {/* Right: Form */}
-            <div className="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-lg">
-              {submitted ? (
-                <div className="text-center py-16">
-                  <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <svg className="w-10 h-10 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                    </svg>
+            {/* Right: Form — dark tech design */}
+            <div className="rounded-3xl overflow-hidden shadow-2xl" style={{ background: "linear-gradient(145deg, #0f172a 0%, #1e293b 100%)", border: "1px solid rgba(16,185,129,0.2)" }}>
+              <div className="p-8 sm:p-10">
+                {submitted ? (
+                  <div className="text-center py-16">
+                    <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6" style={{ background: "rgba(16,185,129,0.15)", border: "2px solid rgba(16,185,129,0.4)" }}>
+                      <svg className="w-10 h-10 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                      </svg>
+                    </div>
+                    <h3 className="text-2xl font-bold text-white mb-3">{c.contact.successTitle}</h3>
+                    <p className="text-slate-400 text-lg">{c.contact.successMsg}</p>
                   </div>
-                  <h3 className="text-2xl font-bold text-slate-900 mb-3">{c.contact.successTitle}</h3>
-                  <p className="text-slate-500 text-lg">{c.contact.successMsg}</p>
-                </div>
-              ) : (
-                <>
-                  <h3 className="text-2xl font-bold text-slate-900 mb-1" style={{ fontFamily: "Inter, sans-serif" }}>{c.contact.formTitle}</h3>
-                  <p className="text-slate-400 mb-8">{c.contact.formSub}</p>
-                  <form onSubmit={handleSubmit} className="space-y-5">
-                    <div>
-                      <label htmlFor="nombre" className="block text-sm font-semibold text-slate-700 mb-2">{c.contact.name} *</label>
-                      <input id="nombre" type="text" required value={formData.nombre} onChange={(e) => setFormData({ ...formData, nombre: e.target.value })} className="form-field" placeholder={c.contact.namePh} />
+                ) : (
+                  <>
+                    {/* Form header */}
+                    <div className="mb-8">
+                      <div className="flex items-center gap-2 mb-3">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400" style={{ boxShadow: "0 0 8px rgba(16,185,129,0.8)" }} />
+                        <span className="text-emerald-400 text-xs font-semibold uppercase tracking-widest">{c.contact.tag}</span>
+                      </div>
+                      <h3 className="text-2xl font-bold text-white mb-1" style={{ fontFamily: "Inter, sans-serif" }}>{c.contact.formTitle}</h3>
+                      <p className="text-slate-400 text-sm">{c.contact.formSub}</p>
                     </div>
-                    <div>
-                      <label htmlFor="email" className="block text-sm font-semibold text-slate-700 mb-2">{c.contact.email} *</label>
-                      <input id="email" type="email" required value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="form-field" placeholder={c.contact.emailPh} />
-                    </div>
-                    <div>
-                      <label htmlFor="telefono" className="block text-sm font-semibold text-slate-700 mb-2">{c.contact.phone} *</label>
-                      <input id="telefono" type="tel" required value={formData.telefono} onChange={(e) => setFormData({ ...formData, telefono: e.target.value })} className="form-field" placeholder={c.contact.phonePh} />
-                    </div>
-                    <div>
-                      <label htmlFor="mensaje" className="block text-sm font-semibold text-slate-700 mb-2">{c.contact.message} <span className="text-slate-400 font-normal">({c.contact.optional})</span></label>
-                      <textarea id="mensaje" rows={4} value={formData.mensaje} onChange={(e) => setFormData({ ...formData, mensaje: e.target.value })} className="form-field resize-none" placeholder={c.contact.msgPh} />
-                    </div>
-                    <button type="submit" disabled={sending} className="cta-primary w-full py-4 rounded-xl text-lg disabled:opacity-50">{sending ? c.contact.sending : c.contact.send}</button>
-                    <p className="text-xs text-slate-400 text-center mt-3">{c.contact.privacy}</p>
-                  </form>
-                </>
-              )}
+
+                    <form onSubmit={handleSubmit} className="space-y-5">
+                      <div>
+                        <label htmlFor="nombre" className="block text-xs font-semibold text-slate-400 uppercase tracking-widest mb-2">{c.contact.name} *</label>
+                        <input
+                          id="nombre" type="text" required
+                          value={formData.nombre}
+                          onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
+                          placeholder={c.contact.namePh}
+                          style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "12px", padding: "0.875rem 1.25rem", width: "100%", color: "#fff", fontSize: "1rem", outline: "none", transition: "all 0.3s" }}
+                          onFocus={e => { e.target.style.borderColor = "rgba(16,185,129,0.6)"; e.target.style.boxShadow = "0 0 0 3px rgba(16,185,129,0.15)"; }}
+                          onBlur={e => { e.target.style.borderColor = "rgba(255,255,255,0.1)"; e.target.style.boxShadow = "none"; }}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="email" className="block text-xs font-semibold text-slate-400 uppercase tracking-widest mb-2">{c.contact.email} *</label>
+                        <input
+                          id="email" type="email" required
+                          value={formData.email}
+                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                          placeholder={c.contact.emailPh}
+                          style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "12px", padding: "0.875rem 1.25rem", width: "100%", color: "#fff", fontSize: "1rem", outline: "none", transition: "all 0.3s" }}
+                          onFocus={e => { e.target.style.borderColor = "rgba(16,185,129,0.6)"; e.target.style.boxShadow = "0 0 0 3px rgba(16,185,129,0.15)"; }}
+                          onBlur={e => { e.target.style.borderColor = "rgba(255,255,255,0.1)"; e.target.style.boxShadow = "none"; }}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="telefono" className="block text-xs font-semibold text-slate-400 uppercase tracking-widest mb-2">{c.contact.phone} *</label>
+                        <input
+                          id="telefono" type="tel" required
+                          value={formData.telefono}
+                          onChange={(e) => setFormData({ ...formData, telefono: e.target.value })}
+                          placeholder={c.contact.phonePh}
+                          style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "12px", padding: "0.875rem 1.25rem", width: "100%", color: "#fff", fontSize: "1rem", outline: "none", transition: "all 0.3s" }}
+                          onFocus={e => { e.target.style.borderColor = "rgba(16,185,129,0.6)"; e.target.style.boxShadow = "0 0 0 3px rgba(16,185,129,0.15)"; }}
+                          onBlur={e => { e.target.style.borderColor = "rgba(255,255,255,0.1)"; e.target.style.boxShadow = "none"; }}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="mensaje" className="block text-xs font-semibold text-slate-400 uppercase tracking-widest mb-2">{c.contact.message} <span className="text-slate-600 normal-case font-normal">({c.contact.optional})</span></label>
+                        <textarea
+                          id="mensaje" rows={4}
+                          value={formData.mensaje}
+                          onChange={(e) => setFormData({ ...formData, mensaje: e.target.value })}
+                          placeholder={c.contact.msgPh}
+                          style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "12px", padding: "0.875rem 1.25rem", width: "100%", color: "#fff", fontSize: "1rem", outline: "none", transition: "all 0.3s", resize: "none" }}
+                          onFocus={e => { e.target.style.borderColor = "rgba(16,185,129,0.6)"; e.target.style.boxShadow = "0 0 0 3px rgba(16,185,129,0.15)"; }}
+                          onBlur={e => { e.target.style.borderColor = "rgba(255,255,255,0.1)"; e.target.style.boxShadow = "none"; }}
+                        />
+                      </div>
+                      <button
+                        type="submit" disabled={sending}
+                        style={{ width: "100%", padding: "1rem", borderRadius: "12px", border: "none", cursor: sending ? "not-allowed" : "pointer", fontSize: "1rem", fontWeight: 700, letterSpacing: "0.02em", transition: "all 0.3s", background: sending ? "rgba(16,185,129,0.5)" : "linear-gradient(135deg, #10b981 0%, #059669 100%)", color: "#fff", boxShadow: sending ? "none" : "0 4px 24px rgba(16,185,129,0.35)" }}
+                      >
+                        {sending ? c.contact.sending : c.contact.send}
+                      </button>
+                      <p className="text-xs text-slate-500 text-center mt-2">{c.contact.privacy}</p>
+                    </form>
+                  </>
+                )}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* ═══ FINAL CTA ═══ */}
-      <section className="bg-emerald-900 py-20 sm:py-28 relative overflow-hidden">
+      <section className="bg-emerald-900 py-16 sm:py-20 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-amber-400 rounded-full blur-[150px]" />
         </div>
         <div className="relative max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-3xl sm:text-5xl font-bold text-white mb-6">{c.finalCta.title}</h2>
-          <p className="text-emerald-200 text-lg mb-10 max-w-2xl mx-auto leading-relaxed">{c.finalCta.desc}</p>
-          <a href="#contacto" className="cta-primary inline-block px-12 py-5 rounded-full text-lg">{c.finalCta.btn}</a>
+          <h2 className="text-3xl sm:text-5xl font-bold text-white mb-6 text-center">{c.finalCta.title}</h2>
+          <p className="text-emerald-200 text-lg max-w-2xl mx-auto leading-relaxed text-center">{c.finalCta.desc}</p>
         </div>
       </section>
 

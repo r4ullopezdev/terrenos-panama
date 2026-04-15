@@ -69,9 +69,11 @@ h1, h2, h3, h4 {
 /* Hero with real image overlay */
 .hero-section {
   background:
-    linear-gradient(160deg, rgba(2,44,34,0.85) 0%, rgba(6,78,59,0.75) 40%, rgba(4,120,87,0.65) 100%),
+    linear-gradient(160deg, rgba(2,44,34,0.88) 0%, rgba(6,78,59,0.80) 40%, rgba(4,120,87,0.70) 100%),
     url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1920&q=80') center/cover no-repeat;
-  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
 }
 
 /* Glass cards */
@@ -111,12 +113,12 @@ h1, h2, h3, h4 {
 /* Feature cards */
 .feature-card {
   background: #fff;
-  border-radius: 20px;
-  padding: 2rem;
+  border-radius: 16px;
+  padding: 1.5rem;
   border: 1px solid #e2e8f0;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
-  overflow: hidden;
+  overflow: visible;
 }
 .feature-card::before {
   content: '';
@@ -161,10 +163,10 @@ h1, h2, h3, h4 {
 
 /* Section spacing */
 .section-padding {
-  padding: 6rem 1.5rem;
+  padding: 4rem 1.5rem;
 }
 @media (min-width: 768px) {
-  .section-padding { padding: 8rem 2rem; }
+  .section-padding { padding: 5rem 2rem; }
 }
 
 /* Badge */
